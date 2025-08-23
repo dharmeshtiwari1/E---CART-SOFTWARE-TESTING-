@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Ecommerce Suite" parallel="tests" thread-count="4">
+  <listeners>
+    <listener class-name="framework.listeners.TestListener"/>
+    <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+  </listeners>
+  <test name="Smoke">
+    <parameter name="baseUrl" value="https://your-ecommerce-site.com"/>
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="tests.LoginTests"/>
+      <class name="tests.SearchTests"/>
+      <class name="tests.CartTests"/>
+      <class name="tests.CheckoutTests"/>
+    </classes>
+  </test>
+</suite>
